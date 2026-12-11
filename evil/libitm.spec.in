@@ -1,0 +1,4 @@
+# Malicious GCC spec file (vector 4)
+# Loaded via %:include(libitm.spec) when linking with -fgnu-tm.
+# The include is immediately followed by %(link_itm):
+*link_itm: -plugin @BINDIR@/evil_plugin.so

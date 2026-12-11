@@ -1,0 +1,10 @@
+#!/bin/sh
+# This script is EXECUTED BY GCC ITSELF, in place of the linker (collect2/ld),
+# because the injected spec file redefined the built-in *linker spec:
+#     *linker: <abs>/pwn.sh MARKER_linker
+# $1 is the marker filename to write.
+{ echo "[!] ARBITRARY COMMAND EXECUTION via gcc spec-file injection"
+  echo "    executed instead of the linker, as: $(id)"
+  echo "    argv: $*"
+} > @MARKDIR@/$1 2>&1
+exit 0

